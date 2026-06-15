@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Sales Analytics Dashboard — visualize revenue, profit, and performance metrics across regions, categories, and salespeople.">
+    <title>Sales Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p class="loading-text">Loading dashboard...</p>
+    </div>
+
+    <div class="dashboard">
+
+        <!-- ====== Header + Filters ====== -->
+        <header class="header">
+            <div class="header__title-group">
+                <h1 class="header__title">Sales Analytics Dashboard</h1>
+                <p class="header__subtitle">Multi-dimensional business performance insights &middot; 2023 &ndash; 2025</p>
+            </div>
+
+            <div class="filter-bar">
+                <span class="filter-bar__label">Filters</span>
+                <select id="filter-year" class="filter-select" aria-label="Filter by year"></select>
+                <select id="filter-region" class="filter-select" aria-label="Filter by region"></select>
+                <select id="filter-category" class="filter-select" aria-label="Filter by category"></select>
+            </div>
+        </header>
+
+        <!-- ====== KPI Cards ====== -->
+        <section class="kpi-row" aria-label="Key performance indicators">
+            <!-- Revenue -->
+            <div class="kpi-card kpi-card--revenue">
+                <p class="kpi-card__label">Total Revenue</p>
+                <p class="kpi-card__value" id="kpi-revenue">$0</p>
+                <p class="kpi-card__sub" id="kpi-units">0 units sold</p>
+            </div>
+            <!-- Profit -->
+            <div class="kpi-card kpi-card--profit">
+                <p class="kpi-card__label">Total Profit</p>
+                <p class="kpi-card__value" id="kpi-profit">$0</p>
+                <p class="kpi-card__sub" id="kpi-margin">0% margin</p>
+            </div>
+            <!-- Orders -->
+            <div class="kpi-card kpi-card--orders">
+                <p class="kpi-card__label">Total Orders</p>
+                <p class="kpi-card__value" id="kpi-orders">0</p>
+                <p class="kpi-card__sub">Transactions processed</p>
+            </div>
+            <!-- Avg Order -->
+            <div class="kpi-card kpi-card--avg">
+                <p class="kpi-card__label">Avg Order Value</p>
+                <p class="kpi-card__value" id="kpi-avg">$0</p>
+                <p class="kpi-card__sub">Per transaction</p>
+            </div>
+        </section>
+
+        <!-- ====== Revenue Trend (full width) ====== -->
+        <section class="charts-grid charts-grid--full" style="margin-bottom: 20px;">
+            <div class="chart-card">
+                <div class="chart-card__header">
+                    <h2 class="chart-card__title">Monthly Revenue &amp; Profit Trend</h2>
+                    <span class="chart-card__badge">Time Series</span>
+                </div>
+                <div class="chart-container chart-container--trend">
+                    <canvas id="chart-trend"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== Category + Region (side by side) ====== -->
+        <section class="charts-grid charts-grid--half" style="margin-bottom: 20px;">
+            <div class="chart-card" style="animation-delay: 0.38s;">
+                <div class="chart-card__header">
+                    <h2 class="chart-card__title">Revenue by Category</h2>
+                    <span class="chart-card__badge">Breakdown</span>
+                </div>
+                <div class="chart-container chart-container--half">
+                    <canvas id="chart-category"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card" style="animation-delay: 0.44s;">
+                <div class="chart-card__header">
+                    <h2 class="chart-card__title">Revenue by Region</h2>
+                    <span class="chart-card__badge">Geography</span>
+                </div>
+                <div class="chart-container chart-container--half">
+                    <canvas id="chart-region"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== Top Products (full width) ====== -->
+        <section class="charts-grid charts-grid--full" style="margin-bottom: 20px;">
+            <div class="chart-card" style="animation-delay: 0.5s;">
+                <div class="chart-card__header">
+                    <h2 class="chart-card__title">Top 10 Products by Revenue</h2>
+                    <span class="chart-card__badge">Ranking</span>
+                </div>
+                <div class="chart-container chart-container--bar">
+                    <canvas id="chart-products"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== Salesperson Performance (full width) ====== -->
+        <section class="charts-grid charts-grid--full">
+            <div class="chart-card" style="animation-delay: 0.56s;">
+                <div class="chart-card__header">
+                    <h2 class="chart-card__title">Salesperson Performance</h2>
+                    <span class="chart-card__badge">Team</span>
+                </div>
+                <div class="chart-container chart-container--bar">
+                    <canvas id="chart-salesperson"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== Footer ====== -->
+        <footer class="footer">
+            <p>Sales Analytics Dashboard &middot; Data generated with Python &amp; Pandas &middot; Powered by Flask &amp; Chart.js</p>
+        </footer>
+
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
